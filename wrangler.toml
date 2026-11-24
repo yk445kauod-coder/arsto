@@ -1,0 +1,22 @@
+name = "arsto"
+main = "dist/cloudflare/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true
+
+[durable_objects]
+bindings = [
+  { name = "AGENT_SESSIONS", class_name = "AgentSession" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AgentSession"]
+
+[vars]
+AGENT_NAME = "helper"

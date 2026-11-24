@@ -1,0 +1,11 @@
+services:
+  arsto:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      ARSTO_BASE_URL: ${ARSTO_BASE_URL:-http://host.docker.internal:11434/v1}
+      ARSTO_MODEL: ${ARSTO_MODEL:-llama3.1}
+      ARSTO_TOKEN: ${ARSTO_TOKEN:-}
+    volumes:
+      - ./agents.js:/app/agents.js:ro

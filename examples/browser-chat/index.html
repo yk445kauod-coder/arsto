@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arsto browser chat</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #faf7f4;
+        color: #211d19;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0 0 4px;
+      }
+      p.sub {
+        color: #6b625b;
+        margin: 0 0 24px;
+      }
+      #log {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .msg {
+        padding: 12px 14px;
+        border-radius: 14px;
+        white-space: pre-wrap;
+        line-height: 1.5;
+      }
+      .user {
+        background: #211d19;
+        color: #fff;
+        justify-self: end;
+        max-width: 85%;
+      }
+      .agent {
+        background: #fff;
+        border: 1px solid #e6ddd5;
+        max-width: 85%;
+      }
+      form {
+        display: flex;
+        gap: 8px;
+      }
+      input {
+        flex: 1;
+        padding: 12px 14px;
+        border: 1px solid #d8cec5;
+        border-radius: 12px;
+        font: inherit;
+      }
+      button {
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 12px;
+        background: #b42318;
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Arsto</h1>
+      <p class="sub">A single-file browser agent. Serve this folder over HTTP so the ES module loads.</p>
+      <div id="log"></div>
+      <form id="form">
+        <input id="input" autocomplete="off" placeholder="Ask something…" />
+        <button id="send">Send</button>
+      </form>
+    </main>
+    <script type="module">
+      import { Agent, providers } from "../../dist/index.js"
+
+      const agent = new Agent({
+        name: "browser",
+        instructions: "You are a concise assistant running entirely in the browser.",
+        model: providers.gateway({ endpoint: "http://localhost:8787/v1/generate" }),
+      })
+
+      const log = document.querySelector("#log")
+      const form = document.querySelector("#form")
+      const input = document.querySelector("#input")
+      const send = document.querySelector("#send")
+      const history = []
+
+      function bubble(role, text) {
+        const node = document.createElement("div")
+        node.className = `msg ${role}`
+        node.textContent = text
+        log.append(node)
+        node.scrollIntoView({ block: "end" })
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault()
+        const text = input.value.trim()
+        if (!text) return
+        input.value = ""
+        bubble("user", text)
+        history.push({ role: "user", content: text })
+        send.disabled = true
+        try {
+          const result = await agent.run(history)
+          bubble("agent", result.output || `[${result.status}] ${result.error ?? ""}`)
+          if (result.status === "done") history.push({ role: "assistant", content: String(result.output) })
+        } catch (error) {
+          bubble("agent", String(error))
+        } finally {
+          send.disabled = false
+          input.focus()
+        }
+      })
+    </script>
+  </body>
+</html>
