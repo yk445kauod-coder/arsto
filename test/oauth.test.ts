@@ -54,4 +54,16 @@ describe("OAuth 2.0", () => {
       expect.objectContaining({ headers: expect.objectContaining({ authorization: "Bearer secret" }) }),
     )
   })
+
+  it("falls back to node:crypto when global crypto is missing", async () => {
+    vi.stubGlobal("crypto", undefined)
+    try {
+      const pair = await pkce()
+      expect(pair.verifier).toMatch(/^[A-Za-z0-9_-]{43}$/)
+      expect(pair.challenge).toMatch(/^[A-Za-z0-9_-]{43}$/)
+      expect(pair.method).toBe("S256")
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
 })

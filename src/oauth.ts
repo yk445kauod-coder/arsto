@@ -127,12 +127,20 @@ export interface PkcePair {
   method: "S256"
 }
 
+async function webCrypto(): Promise<Crypto> {
+  const existing = (globalThis as { crypto?: Crypto }).crypto
+  if (existing?.getRandomValues) return existing
+  const nodeCrypto = await import("node:crypto")
+  return nodeCrypto.webcrypto as unknown as Crypto
+}
+
 /** RFC 7636 PKCE verifier + S256 challenge. */
 export async function pkce(): Promise<PkcePair> {
+  const crypto = await webCrypto()
   const bytes = new Uint8Array(32)
-  globalThis.crypto.getRandomValues(bytes)
+  crypto.getRandomValues(bytes)
   const verifier = base64url(bytes)
-  const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))
   return { verifier, challenge: base64url(new Uint8Array(digest)), method: "S256" }
 }
 
