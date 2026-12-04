@@ -526,3 +526,7 @@ node examples/research-swarm.mjs
 ## License
 
 MIT
+
+---
+
+Built by [Egytronic](https://egytronic.pages.dev/) — Youssef Khamis Ibrahim
