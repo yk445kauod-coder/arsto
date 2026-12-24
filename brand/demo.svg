@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="arsto animated brand preview">
+  <rect width="640" height="360" rx="20" fill="#0b0f14"/>
+  <g opacity="0.12" stroke="#8b5cf6" stroke-width="1">
+    <path d="M0 120 H640 M0 240 H640"/>
+  </g>
+  <g transform="translate(48 112) scale(1.05)">
+    <g>
+      <path d="M64 20 L72 52 L104 60 L72 68 L64 100 L56 68 L24 60 L56 52 Z" fill="none" stroke="#8b5cf6" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="64" cy="60" r="6" fill="#c4b5fd"/>
+      <animateTransform attributeName="transform" type="translate" values="0 8; 0 0; 0 0; 0 8" dur="4s" repeatCount="indefinite" keyTimes="0;0.15;0.85;1" calcMode="spline" keySplines="0.2 0.8 0.2 1;0 0 1 1;0.2 0.8 0.2 1"/>
+    </g>
+  </g>
+  <circle cx="112" cy="176" r="54" fill="none" stroke="#8b5cf6" stroke-opacity="0.35">
+    <animate attributeName="r" values="54;70;54" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="0.35;0;0.35" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="208" y="160" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="700" fill="#f8fafc">arsto</text>
+  <text x="210" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#8b5cf6">from an idea to a working agent</text>
+  <rect x="210" y="216" width="120" height="4" rx="2" fill="#8b5cf6" opacity="0.8">
+    <animate attributeName="width" values="0;220;220;0" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <text x="210" y="262" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#94a3b8">Scaffold, wire and run an agent.</text>
+  <text x="210" y="284" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#94a3b8">The shortest path, on purpose.</text>
+  <text x="592" y="334" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569">animated brand preview</text>
+</svg>

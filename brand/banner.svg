@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="arsto - from an idea to a working agent">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f14"/>
+      <stop offset="1" stop-color="#151c26"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <g opacity="0.13" stroke="#8b5cf6" stroke-width="1">
+    <path d="M0 160 H1280 M0 320 H1280 M0 480 H1280"/>
+    <path d="M320 0 V640 M640 0 V640 M960 0 V640"/>
+  </g>
+  <g transform="translate(88 128) scale(2.5)">
+    <path d="M64 20 L72 52 L104 60 L72 68 L64 100 L56 68 L24 60 L56 52 Z" fill="none" stroke="#8b5cf6" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="64" cy="60" r="6" fill="#c4b5fd"/>
+  </g>
+  <text x="432" y="300" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="92" font-weight="700" letter-spacing="-2" fill="#f8fafc">arsto</text>
+  <text x="436" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" fill="#8b5cf6">from an idea to a working agent</text>
+  <text x="436" y="408" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" fill="#94a3b8">Scaffold, wire and run an agent.</text>
+  <text x="436" y="442" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" fill="#94a3b8">The shortest path, on purpose.</text>
+  <rect x="364" y="470" width="127.0" height="38" rx="19" fill="none" stroke="#8b5cf6" stroke-opacity="0.45"/>
+  <text x="380" y="495" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#8b5cf6">TypeScript</text>
+  <rect x="505.0" y="470" width="53.5" height="38" rx="19" fill="none" stroke="#8b5cf6" stroke-opacity="0.45"/>
+  <text x="521.0" y="495" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#8b5cf6">MIT</text>
+  <rect x="572.5" y="470" width="137.5" height="38" rx="19" fill="none" stroke="#8b5cf6" stroke-opacity="0.45"/>
+  <text x="588.5" y="495" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#8b5cf6">open source</text>
+  <text x="88" y="588" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#64748b">github.com/yk445kauod-coder/arsto</text>
+</svg>

@@ -1,5 +1,7 @@
 # Arsto
 
+<p align="center"><img src="brand/banner.svg" alt="arsto - from an idea to a working agent" width="100%"></p>
+
 **The easiest way to go from an idea to a working AI agent.**
 
 Arsto is a small, readable TypeScript library for building and running agents with tools, memory, planning, swarms, streaming, tracing and safety rails. It ships with no runtime framework and no required API key.
