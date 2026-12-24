@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="arsto">
   <rect width="128" height="128" rx="26" fill="#0b0f14"/>
-  <text x="64" y="80" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="800" letter-spacing="-2" fill="#8b5cf6">AR</text>
-    <rect x="34" y="92" width="60" height="5" rx="2.5" fill="#8b5cf6" opacity="0.55"/>
+  <path d="M64 16 A30 30 0 0 1 82 70 V80 H46 V70 A30 30 0 0 1 64 16 Z" fill="none" stroke="#8b5cf6" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M50 88 H78 M54 100 H74" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="64" cy="56" r="7" fill="#c4b5fd"/>
+    <path d="M64 63 V70 M64 49 V42" stroke="#c4b5fd" stroke-width="5"/>
 </svg>

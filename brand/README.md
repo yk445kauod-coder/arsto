@@ -23,7 +23,7 @@ it is the identity layer.
 
 ## Mark
 
-Lettermark `AR`. A typographic placeholder - this project has no bespoke construction yet, and the mark says so instead of borrowing another project's icon.
+Bespoke construction, drawn for this project only: An idea becoming an agent: a bulb whose filament is a node.
 
 ## Rules
 
