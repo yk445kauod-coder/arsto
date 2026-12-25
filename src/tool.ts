@@ -8,10 +8,11 @@ export interface SchemaLike<T = unknown> {
   safeParse?: (input: unknown) => any
   parse?: (input: unknown) => any
   "~standard"?: { validate: (input: unknown) => any }
-  toJSONSchema?: () => JSONSchema
+  toJSONSchema?: () => unknown
   shape?: Record<string, unknown>
   description?: string
-  _def?: { typeName?: string; description?: string; innerType?: unknown; values?: readonly unknown[] }
+  // Zod v3 and v4 describe their internals differently; read it structurally.
+  _def?: unknown
 }
 
 export type InputSchema = Record<string, Shorthand | SchemaLike> | SchemaLike
@@ -199,7 +200,7 @@ export function inputJsonSchema(tool: ToolDefinition): JSONSchema {
 }
 
 export function schemaToJsonSchema(schema: SchemaLike): JSONSchema {
-  if (typeof schema.toJSONSchema === "function") return schema.toJSONSchema()
+  if (typeof schema.toJSONSchema === "function") return schema.toJSONSchema() as JSONSchema
   const def = schema._def as
     | { typeName?: string; type?: unknown; description?: string; innerType?: unknown; values?: readonly unknown[] }
     | undefined
