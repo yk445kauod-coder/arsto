@@ -6,7 +6,7 @@
 
 Arsto is a small, readable TypeScript library for building and running agents with tools, memory, planning, swarms, streaming, tracing and safety rails. It ships with no runtime framework and no required API key.
 
-- Works in Node 18+ and modern browsers.
+- Works on Node 20.19+ and in modern browsers.
 - ESM and CJS builds with full types.
 - Zero required runtime dependencies. Zod is an optional peer for schemas.
 - Default provider is the keyless `gateway()`; swap in any OpenAI-compatible endpoint or your own function.
