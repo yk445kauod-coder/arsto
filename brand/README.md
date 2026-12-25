@@ -4,22 +4,22 @@ Same system as the rest of the studio: one accent, a 128 px mark, a 1280x640
 banner and a short animated preview. Nothing here is a redraw of the product UI;
 it is the identity layer.
 
-| File | Use |
-|---|---|
+| File            | Use                                                          |
+| --------------- | ------------------------------------------------------------ |
 | `logo-mark.svg` | 128 px mark: repository avatar, favicon source, small spaces |
-| `banner.svg` | 1280x640 social card / repository social preview |
-| `demo.svg` | animated preview (SMIL, no JS) for READMEs and posts |
+| `banner.svg`    | 1280x640 social card / repository social preview             |
+| `demo.svg`      | animated preview (SMIL, no JS) for READMEs and posts         |
 
 ## Tokens
 
-| Token | Value |
-|---|---|
-| ink | `#0b0f14` |
-| surface | `#151c26` |
-| accent | `#8b5cf6` |
-| accent (secondary) | `#c4b5fd` |
-| display | ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif |
-| mono | ui-monospace, SFMono-Regular, Menlo, Consolas, monospace |
+| Token              | Value                                                                   |
+| ------------------ | ----------------------------------------------------------------------- |
+| ink                | `#0b0f14`                                                               |
+| surface            | `#151c26`                                                               |
+| accent             | `#8b5cf6`                                                               |
+| accent (secondary) | `#c4b5fd`                                                               |
+| display            | ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif |
+| mono               | ui-monospace, SFMono-Regular, Menlo, Consolas, monospace                |
 
 ## Mark
 
