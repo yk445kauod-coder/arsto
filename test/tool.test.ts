@@ -39,7 +39,8 @@ describe("tool()", () => {
     expect(bad.errors?.join(" ")).toMatch(/days/)
     expect(inputJsonSchema(tool({ name: "x", description: "x", input: schema, run: () => 1 }))).toMatchObject({
       type: "object",
-      properties: { city: { type: "string" }, days: { type: "number" } },
+      // zod v4 reports .int() as JSON Schema "integer", which is the accurate mapping.
+      properties: { city: { type: "string" }, days: { type: "integer" } },
     })
   })
 
